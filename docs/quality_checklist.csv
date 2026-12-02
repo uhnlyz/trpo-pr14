@@ -1,0 +1,7 @@
+check;status
+Console without errors;требуется проверка браузером
+Stable keys;выполнено в исходниках
+No prop mutation;выполнено в исходниках
+Build passes;требуется запуск npm run build
+Error state exists;выполнено в исходниках
+Tests pass;требуется запуск npm test
