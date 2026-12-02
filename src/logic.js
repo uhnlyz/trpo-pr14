@@ -1,6 +1,7 @@
 export function normalizeItems(rows) {
   if (!Array.isArray(rows)) throw new Error('Ожидался массив записей');
-  return rows.map(row => ({ id: row.id, title: typeof row.title === 'string' && row.title.trim() ? row.title.trim() : 'Без названия', status: ['new','doing','done'].includes(row.status) ? row.status : row.active === true ? 'done' : 'new', priority: Number(row.priority) || 1 }));
+  const seen = new Set();
+  return rows.filter(row => row && Number.isInteger(row.id) && !seen.has(row.id) && seen.add(row.id)).map(row => ({ id: row.id, title: typeof row.title === 'string' && row.title.trim() ? row.title.trim() : 'Без названия', status: ['new','doing','done'].includes(row.status) ? row.status : row.active === true ? 'done' : 'new', priority: Number(row.priority) || 1 }));
 }
 export function filterItems(items, filter, query) {
   const q = query.trim().toLowerCase();

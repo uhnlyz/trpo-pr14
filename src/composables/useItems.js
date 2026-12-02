@@ -18,14 +18,17 @@ export function useItems() {
     error.value = state === 'error' ? states.value.find(s => s.state === 'error')?.message || 'Ошибка' : '';
     replaceItems(state === 'empty' ? [] : original.value);
   }
+  let requestId = 0;
   async function load(file = 'items.json') {
+    const id = ++requestId;
     loading.value = true; error.value = '';
     try {
       const [rows, options, ui, edges] = await Promise.all([file,'filters.json','ui_states.json','edge_cases.json'].map(readData));
+      if (id !== requestId) return;
       original.value = normalizeItems(rows); filters.value = options; states.value = ui; edgeCases.value = edges;
       setState('success');
-    } catch (e) { error.value = e.message; }
-    finally { loading.value = false; }
+    } catch (e) { if (id === requestId) error.value = e.message; }
+    finally { if (id === requestId) loading.value = false; }
   }
   function showEdge(edge) { loading.value = false; error.value = ''; replaceItems(edge.items); }
   function addItem() {
